@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Greyson's Proxy Stuff</title>
+<meta name="description" content="A curated, categorized list of proxy links — Xylora, NYX, Dodgeub, Astra, Petezah." />
+<style>
+  /* ---------------- Base ---------------- */
+  *{box-sizing:border-box}
+  :root{
+    --bg:#07070c;
+    --line:rgba(255,255,255,.085);
+    --txt:#ececf5;
+    --mut:#8d8da8;
+    --panel:rgba(255,255,255,.04);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--txt);
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:rgba(139,92,246,.4);color:#fff}
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:#0a0a12}
+  ::-webkit-scrollbar-thumb{background:#24243a;border-radius:99px;border:2px solid #0a0a12}
+  ::-webkit-scrollbar-thumb:hover{background:#34345a}
+
+  /* ---------------- Aurora background ---------------- */
+  .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .aurora i{
+    position:absolute;border-radius:50%;filter:blur(110px);opacity:.30;
+    animation:drift 22s ease-in-out infinite;
+  }
+  .aurora i:nth-child(1){width:520px;height:520px;background:#7c3aed;top:-180px;left:-140px}
+  .aurora i:nth-child(2){width:460px;height:460px;background:#0891b2;top:10%;right:-160px;animation-delay:-6s}
+  .aurora i:nth-child(3){width:520px;height:520px;background:#db2777;bottom:-220px;left:25%;animation-delay:-12s;opacity:.20}
+  .aurora i:nth-child(4){width:400px;height:400px;background:#059669;bottom:5%;right:5%;animation-delay:-18s;opacity:.16}
+  @keyframes drift{
+    0%,100%{transform:translate3d(0,0,0) scale(1)}
+    33%{transform:translate3d(60px,-40px,0) scale(1.12)}
+    66%{transform:translate3d(-50px,50px,0) scale(.94)}
+  }
+  .grid-overlay{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 78%);
+  }
+
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px 90px}
+
+  /* ---------------- Hero ---------------- */
+  .hero{padding:76px 0 8px;text-align:center}
+  .logo{
+    width:68px;height:68px;border-radius:21px;margin:0 auto 22px;
+    display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff;
+    background:linear-gradient(140deg,#8b5cf6,#22d3ee 55%,#f472b6);
+    box-shadow:0 18px 50px -14px rgba(139,92,246,.85), inset 0 1px 0 rgba(255,255,255,.35);
+    animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  @keyframes pop{from{opacity:0;transform:scale(.7) translateY(14px)}to{opacity:1;transform:none}}
+
+  h1{
+    margin:0 0 14px;
+    font-size:clamp(34px,6.2vw,58px);
+    font-weight:800;
+    letter-spacing:-.038em;
+    line-height:1.05;
+    background:linear-gradient(180deg,#ffffff 20%,#a9a9cc 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{
+    margin:0 auto;max-width:560px;
+    font-size:15px;line-height:1.65;color:var(--mut);
+  }
+  .sub b{color:#c9c9e6;font-weight:600}
+
+  /* ---------------- Search ---------------- */
+  .search{position:relative;max-width:540px;margin:30px auto 0}
+  .search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);opacity:.45;pointer-events:none}
+  .search input{
+    width:100%;padding:16px 88px 16px 50px;
+    border-radius:16px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);
+    color:var(--txt);font-size:15px;font-family:inherit;outline:none;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    transition:border-color .2s,box-shadow .2s,background .2s;
+  }
+  .search input::placeholder{color:#6d6d88}
+  .search input:focus{
+    border-color:rgba(139,92,246,.65);
+    background:rgba(255,255,255,.075);
+    box-shadow:0 0 0 4px rgba(139,92,246,.14), 0 12px 40px -18px rgba(139,92,246,.9);
+  }
+  .kbd{
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    font-family:ui-monospace,monospace;font-size:11px;color:#7c7c99;
+    border:1px solid var(--line);background:rgba(255,255,255,.05);
+    padding:4px 8px;border-radius:7px;pointer-events:none;
+  }
+
+  /* ---------------- Chips ---------------- */
+  .chips{
+    position:sticky;top:0;z-index:20;
+    display:flex;gap:9px;flex-wrap:wrap;justify-content:center;
+    padding:18px 0 16px;margin:26px 0 6px;
+    background:linear-gradient(180deg,rgba(7,7,12,.97) 0%,rgba(7,7,12,.82) 62%,rgba(7,7,12,0) 100%);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 15px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.04);
+    color:var(--mut);font-size:13px;font-weight:600;font-family:inherit;
+    cursor:pointer;transition:.18s;text-decoration:none;
+  }
+  .chip:hover{color:#fff;border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.09);transform:translateY(-1px)}
+  .chip .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--c);
+    box-shadow:0 0 10px var(--c);
+  }
+  .chip .n{
+    font-size:11px;opacity:.55;font-variant-numeric:tabular-nums;
+    background:rgba(255,255,255,.07);padding:1px 6px;border-radius:99px;
+  }
+
+  /* ---------------- Sections ---------------- */
+  .section{margin-top:42px;scroll-margin-top:96px}
+  .section[hidden]{display:none}
+  .sec-head{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+  .sec-head .bar{
+    width:5px;height:24px;border-radius:5px;flex:none;
+    background:linear-gradient(180deg,var(--c),var(--c2));
+    box-shadow:0 0 16px -2px var(--c);
+  }
+  .sec-head h2{
+    margin:0;font-size:20px;font-weight:750;letter-spacing:-.022em;
+  }
+  .count{
+    font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;
+    padding:3px 10px;border-radius:999px;
+    background:rgba(255,255,255,.055);color:var(--mut);
+    border:1px solid var(--line);
+  }
+  .spacer{flex:1}
+  .openall{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:7px 13px;border-radius:10px;font-family:inherit;
+    font-size:12.5px;font-weight:600;color:var(--mut);cursor:pointer;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+    transition:.18s;
+  }
+  .openall:hover{
+    color:#fff;border-color:color-mix(in srgb,var(--c) 55%,transparent);
+    background:color-mix(in srgb,var(--c) 16%,transparent);
+  }
+
+  /* ---------------- Cards ---------------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:12px}
+  .card{
+    position:relative;display:flex;align-items:center;gap:12px;
+    padding:13px 14px;border-radius:16px;
+    background:linear-gradient(180deg,rgba(255,255,255,.048),rgba(255,255,255,.018));
+    border:1px solid var(--line);
+    transition:transform .18s ease,border-color .18s,box-shadow .18s,background .18s;
+    overflow:hidden;
+  }
+  .card[hidden]{display:none}
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:color-mix(in srgb,var(--c) 50%,transparent);
+    background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+    box-shadow:0 16px 38px -18px color-mix(in srgb,var(--c) 85%,transparent);
+  }
+  .card .hit{position:absolute;inset:0;z-index:1;border-radius:16px}
+  .card .hit:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+
+  .ico{
+    flex:none;width:38px;height:38px;border-radius:11px;
+    display:grid;place-items:center;
+    font-size:15px;font-weight:750;color:#fff;
+    background:linear-gradient(140deg,var(--c),var(--c2));
+    box-shadow:0 8px 20px -9px var(--c), inset 0 1px 0 rgba(255,255,255,.28);
+    letter-spacing:-.02em;
+  }
+  .meta{min-width:0;flex:1}
+  .name{
+    font-size:13.5px;font-weight:640;letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .url{
+    margin-top:3px;font-size:11px;color:var(--mut);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    direction:rtl;text-align:left;
+  }
+  .url span{unicode-bidi:plaintext}
+
+  .copy{
+    flex:none;position:relative;z-index:2;
+    width:32px;height:32px;border-radius:9px;
+    display:grid;place-items:center;cursor:pointer;
+    border:1px solid var(--line);background:rgba(255,255,255,.04);
+    color:var(--mut);opacity:0;transition:.18s;font-family:inherit;
+  }
+  .card:hover .copy,.copy:focus-visible{opacity:1}
+  .copy:hover{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)}
+  .copy.done{color:#34d399;border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.14);opacity:1}
+  @media (hover:none){.copy{opacity:1}}
+
+  /* ---------------- Empty state ---------------- */
+  .empty{
+    display:none;text-align:center;padding:70px 20px;color:var(--mut);
+  }
+  .empty.show{display:block}
+  .empty .big{font-size:40px;margin-bottom:12px;opacity:.5}
+  .empty h3{margin:0 0 8px;color:var(--txt);font-size:17px}
+  .empty p{margin:0;font-size:14px}
+
+  /* ---------------- Toast ---------------- */
+  .toast{
+    position:fixed;left:50%;bottom:30px;z-index:100;
+    transform:translate(-50%,26px);
+    display:flex;align-items:center;gap:10px;
+    padding:12px 20px;border-radius:14px;
+    background:rgba(20,20,32,.92);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 22px 60px -18px rgba(0,0,0,.95);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    font-size:13.5px;font-weight:550;color:#fff;
+    opacity:0;pointer-events:none;transition:.3s cubic-bezier(.2,1.2,.4,1);
+    max-width:min(92vw,560px);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast .tick{color:#34d399;flex:none;display:grid;place-items:center}
+  .toast .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* ---------------- Footer ---------------- */
+  footer{
+    margin-top:70px;padding-top:26px;
+    border-top:1px solid var(--line);
+    text-align:center;font-size:12.5px;color:#5f5f7a;line-height:1.8;
+  }
+  footer b{color:#8d8da8;font-weight:600}
+
+  @media (max-width:560px){
+    .hero{padding:54px 0 4px}
+    .grid{grid-template-columns:1fr}
+    .sec-head h2{font-size:17px}
+    .openall span{display:none}
+    .kbd{display:none}
+    .search input{padding-right:18px}
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora"><i></i><i></i><i></i><i></i></div>
+<div class="grid-overlay"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="logo">G</div>
+    <h1>Greyson's Proxy Stuff</h1>
+    <p class="sub">Every link, categorized and ready. <b id="statTotal">0</b> working endpoints across <b id="statCats">0</b> collections — search, copy, or open in a new tab.</p>
+
+    <div class="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="q" type="text" placeholder="Search links, domains, categories…" autocomplete="off" spellcheck="false" />
+      <span class="kbd">/</span>
+    </div>
+  </header>
+
+  <nav class="chips" id="chips"></nav>
+
+  <main id="app"></main>
+
+  <div class="empty" id="empty">
+    <div class="big">🔍</div>
+    <h3>No matches found</h3>
+    <p>Try a different domain, keyword, or category name.</p>
+  </div>
+
+  <footer>
+    <b>Greyson's Proxy Stuff</b> — hand-sorted link hub<br>
+    Nothing is hosted here. All links point to third-party endpoints.
+  </footer>
+</div>
+
+<div class="toast" id="toast">
+  <span class="tick">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  </span>
+  <span class="tt" id="toastText">Copied</span>
+</div>
+
+<script>
+/* =====================================================================
+   DATA
+   ===================================================================== */
+const DATA = [
+  {
+    id: 'xylora', name: 'Xylora', c: '#8b5cf6', c2: '#6366f1',
+    links: [
+      'xylora.abcya24.xyz/',
+      'education.languageandthought.com/',
+      'xylorr.b-cdn.net/',
+      'xycts.b-cdn.net/',
+      'xylo.b-cdn.net/',
+      'pank.b-cdn.net/'
+    ]
+  },
+  {
+    id: 'nyx', name: 'NYX', c: '#22d3ee', c2: '#3b82f6',
+    links: [
+      'Lausd.is.ready.luchonet.ar',
+      'LosAngeles.rezn.ru',
+      'Nyxlearning.rezn.ru',
+      'Nyxedu.jcoenen.com',
+      'NYXEDU.luchonet.ar',
+      'cedarbrook-learnspot-9.s3.us-east-2.amazonaws.com/index.html',
+      'ironwood-classwork-3.s3.us-east-2.amazonaws.com/index.html',
+      'bluehaven-studyhub-6.s3.us-east-2.amazonaws.com/index.html',
+      'goldfield-homework-12.s3.us-east-2.amazonaws.com/index.html',
+      'silvergate-classzone-5.s3.us-east-2.amazonaws.com/index.html',
+      'copperhill-learndesk-8.s3.us-east-2.amazonaws.com/index.html',
+      'ashvale-studycorner-2.s3.us-east-2.amazonaws.com/index.html',
+      'birchgrove-classwork-7.s3.us-east-2.amazonaws.com/index.html',
+      'Nyxeducation.zanottofamilywines.com',
+      'Nyxlearning.zanottofamilywines.com',
+      'd2i9nhcra9mtxp.cloudfront.net/',
+      'afterschoolYS.rezn.ru',
+      'Nyxisgood.luchonet.ar',
+      'Samistheop.luchonet.ar'
+    ]
+  },
+  {
+    id: 'dodgeub', name: 'Dodgeub', c: '#f59e0b', c2: '#f97316',
+    links: [
+      'Bull33.mobilecoverage.com.au',
+      'dogeuib.languageandthought.com/',
+      'doge.abcya24.xyz/',
+      'Bull33slinks.zanottofamilywines.com',
+      'Bullsub.zanottofamilywines.com',
+      'jcpxt.jcoenen.com/',
+      'huvp.jcoenen.com/',
+      'blks.b-cdn.net/',
+      'xvt.jcoenen.com/',
+      'icy.jcoenen.com/',
+      'sci.jcoenen.com/'
+    ]
+  },
+  {
+    id: 'astra', name: 'Astra', c: '#ec4899', c2: '#a855f7',
+    links: [
+      'assar.languageandthought.com/',
+      'astra.abcya24.xyz/',
+      'bull33sub.jcoenen.com',
+      'hotdogisnice.jcoenen.com',
+      'subtome.jcoenen.com',
+      'Bull33stash.jcoenen.com',
+      'ineedajob.jcoenen.com',
+      'sylmarmarchingband.jcoenen.com',
+      'last-ee.b-cdn.net/',
+      'mascargo.b-cdn.net/'
+    ]
+  },
+  {
+    id: 'petezah', name: 'Petezah', c: '#10b981', c2: '#14b8a6',
+    links: [
+      'qvhjl.1stdatalink.com/',
+      'math.photo.drama.slowbarcelona.es/',
+      'mzzo.1stdatalink.com/',
+      'easy-dep.cfd/',
+      'eccdn.cyou/',
+      'emangl.cfd/',
+      'enteri.sbs/',
+      'finasterid.cfd/',
+      'finasterid.sbs/',
+      'fluoxetine.cfd/',
+      'foodshopindo.sbs/',
+      'fulcrumtheatreinc.com/'
+    ]
+  }
+];
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+const COPY_ICON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+
+function parseLink(raw) {
+  const full = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
+  let host = raw.replace(/^https?:\/\//i, '').split('/')[0];
+  let path = '';
+  try {
+    const u = new URL(full);
+    host = u.hostname;
+    path = (u.pathname === '/' ? '' : u.pathname) + u.search;
+  } catch (_) {}
+
+  let name = host;
+  if (host.includes('.s3.')) name = host.split('.s3.')[0];
+  name = name.replace(/^www\./i, '');
+
+  const letter = (name.match(/[a-z0-9]/i) || ['#'])[0].toUpperCase();
+  const shown  = (host + path).replace(/^www\./i, '');
+
+  return { full, host, path, name, letter, shown };
+}
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+const chipsEl = $('#chips');
+const appEl   = $('#app');
+let   totalLinks = 0;
+
+DATA.forEach(cat => {
+  /* ---- chip ---- */
+  const chip = document.createElement('a');
+  chip.className = 'chip';
+  chip.href = '#' + cat.id;
+  chip.style.setProperty('--c', cat.c);
+  chip.innerHTML = `<span class="dot"></span>${cat.name}<span class="n">${cat.links.length}</span>`;
+  chip.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById(cat.id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  chipsEl.appendChild(chip);
+
+  /* ---- section ---- */
+  const sec = document.createElement('section');
+  sec.className = 'section';
+  sec.id = cat.id;
+  sec.style.setProperty('--c', cat.c);
+  sec.style.setProperty('--c2', cat.c2);
+
+  const cards = cat.links.map(raw => {
+    const l = parseLink(raw);
+    totalLinks++;
+    const searchKey = (l.name + ' ' + l.host + ' ' + l.path + ' ' + cat.name).toLowerCase();
+    return `
+      <div class="card" data-s="${searchKey}">
+        <a class="hit" href="${l.full}" target="_blank" rel="noopener noreferrer" aria-label="Open ${l.name}"></a>
+        <div class="ico">${l.letter}</div>
+        <div class="meta">
+          <div class="name" title="${l.name}">${l.name}</div>
+          <div class="url"><span>${l.shown}</span></div>
+        </div>
+        <button class="copy" data-url="${l.full}" title="Copy link" aria-label="Copy ${l.name}">${COPY_ICON}</button>
+      </div>`;
+  }).join('');
+
+  sec.innerHTML = `
+    <div class="sec-head">
+      <span class="bar"></span>
+      <h2>${cat.name}</h2>
+      <span class="count" data-total="${cat.links.length}">${cat.links.length}</span>
+      <span class="spacer"></span>
+      <button class="openall" data-cat="${cat.id}">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        <span>Open all</span>
+      </button>
+    </div>
+    <div class="grid">${cards}</div>`;
+
+  appEl.appendChild(sec);
+});
+
+$('#statTotal').textContent = totalLinks;
+$('#statCats').textContent  = DATA.length;
+
+/* =====================================================================
+   COPY
+   ===================================================================== */
+const toastEl = $('#toast'), toastText = $('#toastText');
+let toastTimer;
+
+function toast(msg) {
+  toastText.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1900);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((res, rej) => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy') ? res() : rej(); }
+    catch (e) { rej(e); }
+    finally { ta.remove(); }
+  });
+}
+
+appEl.addEventListener('click', e => {
+  const btn = e.target.closest('.copy');
+  if (btn) {
+    e.preventDefault();
+    e.stopPropagation();
+    const url = btn.dataset.url;
+    copyText(url).then(() => {
+      btn.classList.add('done');
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+      toast('Copied · ' + url.replace(/^https?:\/\//, ''));
+      setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = COPY_ICON; }, 1400);
+    }).catch(() => toast('Copy failed — select the link manually'));
+    return;
+  }
+
+  const openAll = e.target.closest('.openall');
+  if (openAll) {
+    const sec = document.getElementById(openAll.dataset.cat);
+    const urls = $$('.card:not([hidden]) .hit', sec).map(a => a.href);
+    urls.forEach((u, i) => setTimeout(() => window.open(u, '_blank', 'noopener'), i * 120));
+    toast(`Opening ${urls.length} link${urls.length === 1 ? '' : 's'}…`);
+  }
+});
+
+/* =====================================================================
+   SEARCH / FILTER
+   ===================================================================== */
+const qEl = $('#q');
+const emptyEl = $('#empty');
+
+function filter() {
+  const q = qEl.value.trim().toLowerCase();
+  let any = false;
+
+  $$('.section').forEach(sec => {
+    let visible = 0;
+    $$('.card', sec).forEach(card => {
+      const match = !q || card.dataset.s.includes(q);
+      card.hidden = !match;
+      if (match) visible++;
+    });
+    sec.hidden = visible === 0;
+    const countEl = $('.count', sec);
+    countEl.textContent = q ? `${visible}/${countEl.dataset.total}` : countEl.dataset.total;
+    if (visible) any = true;
+  });
+
+  emptyEl.classList.toggle('show', !any);
+}
+
+qEl.addEventListener('input', filter);
+
+/* Keyboard shortcuts */
+document.addEventListener('keydown', e => {
+  const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+  if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+    e.preventDefault();
+    qEl.focus();
+    qEl.select();
+  }
+  if (e.key === 'Escape' && document.activeElement === qEl) {
+    qEl.value = '';
+    filter();
+    qEl.blur();
+  }
+});
+
+/* Subtle parallax on the aurora */
+let raf = null;
+window.addEventListener('pointermove', e => {
+  if (raf) return;
+  raf = requestAnimationFrame(() => {
+    const x = (e.clientX / window.innerWidth  - .5) * 26;
+    const y = (e.clientY / window.innerHeight - .5) * 26;
+    $$('.aurora i').forEach((el, i) => {
+      const f = (i + 1) * 0.55;
+      el.style.translate = `${x * f}px ${y * f}px`;
+    });
+    raf = null;
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
