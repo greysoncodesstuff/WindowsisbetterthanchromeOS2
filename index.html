@@ -1,601 +1,707 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Greyson's Proxy Stuff</title>
-<meta name="description" content="A curated, categorized list of proxy links — Xylora, NYX, Dodgeub, Astra, Petezah." />
-<style>
-  /* ---------------- Base ---------------- */
-  *{box-sizing:border-box}
-  :root{
-    --bg:#07070c;
-    --line:rgba(255,255,255,.085);
-    --txt:#ececf5;
-    --mut:#8d8da8;
-    --panel:rgba(255,255,255,.04);
-  }
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-    background:var(--bg);
-    color:var(--txt);
-    min-height:100vh;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-  ::selection{background:rgba(139,92,246,.4);color:#fff}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greyson's Websites — Curated Astra Directory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'float-slow': 'float 14s ease-in-out infinite',
+            'float-slower': 'float 20s ease-in-out infinite reverse',
+            'fade-in-up': 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(24px, -18px) scale(1.04)' },
+              '66%': { transform: 'translate(-18px, 14px) scale(0.97)' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(14px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbars and glass utilities */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.4);
+    }
 
-  /* Scrollbar */
-  ::-webkit-scrollbar{width:10px;height:10px}
-  ::-webkit-scrollbar-track{background:#0a0a12}
-  ::-webkit-scrollbar-thumb{background:#24243a;border-radius:99px;border:2px solid #0a0a12}
-  ::-webkit-scrollbar-thumb:hover{background:#34345a}
+    .card-glow {
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.28s ease;
+    }
+    .card-glow:hover {
+      transform: translateY(-4px);
+    }
+    .dark .card-glow:hover {
+      box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.22),
+                  0 0 0 1px rgba(129, 140, 248, 0.35);
+    }
+    html:not(.dark) .card-glow:hover {
+      box-shadow: 0 20px 35px -12px rgba(79, 70, 229, 0.14),
+                  0 0 0 1px rgba(99, 102, 241, 0.35);
+    }
 
-  /* ---------------- Aurora background ---------------- */
-  .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .aurora i{
-    position:absolute;border-radius:50%;filter:blur(110px);opacity:.30;
-    animation:drift 22s ease-in-out infinite;
-  }
-  .aurora i:nth-child(1){width:520px;height:520px;background:#7c3aed;top:-180px;left:-140px}
-  .aurora i:nth-child(2){width:460px;height:460px;background:#0891b2;top:10%;right:-160px;animation-delay:-6s}
-  .aurora i:nth-child(3){width:520px;height:520px;background:#db2777;bottom:-220px;left:25%;animation-delay:-12s;opacity:.20}
-  .aurora i:nth-child(4){width:400px;height:400px;background:#059669;bottom:5%;right:5%;animation-delay:-18s;opacity:.16}
-  @keyframes drift{
-    0%,100%{transform:translate3d(0,0,0) scale(1)}
-    33%{transform:translate3d(60px,-40px,0) scale(1.12)}
-    66%{transform:translate3d(-50px,50px,0) scale(.94)}
-  }
-  .grid-overlay{
-    position:fixed;inset:0;z-index:0;pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-    background-size:64px 64px;
-    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 78%);
-    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 78%);
-  }
-
-  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px 90px}
-
-  /* ---------------- Hero ---------------- */
-  .hero{padding:76px 0 8px;text-align:center}
-  .logo{
-    width:68px;height:68px;border-radius:21px;margin:0 auto 22px;
-    display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff;
-    background:linear-gradient(140deg,#8b5cf6,#22d3ee 55%,#f472b6);
-    box-shadow:0 18px 50px -14px rgba(139,92,246,.85), inset 0 1px 0 rgba(255,255,255,.35);
-    animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;
-  }
-  @keyframes pop{from{opacity:0;transform:scale(.7) translateY(14px)}to{opacity:1;transform:none}}
-
-  h1{
-    margin:0 0 14px;
-    font-size:clamp(34px,6.2vw,58px);
-    font-weight:800;
-    letter-spacing:-.038em;
-    line-height:1.05;
-    background:linear-gradient(180deg,#ffffff 20%,#a9a9cc 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .sub{
-    margin:0 auto;max-width:560px;
-    font-size:15px;line-height:1.65;color:var(--mut);
-  }
-  .sub b{color:#c9c9e6;font-weight:600}
-
-  /* ---------------- Search ---------------- */
-  .search{position:relative;max-width:540px;margin:30px auto 0}
-  .search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);opacity:.45;pointer-events:none}
-  .search input{
-    width:100%;padding:16px 88px 16px 50px;
-    border-radius:16px;border:1px solid var(--line);
-    background:rgba(255,255,255,.05);
-    color:var(--txt);font-size:15px;font-family:inherit;outline:none;
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    transition:border-color .2s,box-shadow .2s,background .2s;
-  }
-  .search input::placeholder{color:#6d6d88}
-  .search input:focus{
-    border-color:rgba(139,92,246,.65);
-    background:rgba(255,255,255,.075);
-    box-shadow:0 0 0 4px rgba(139,92,246,.14), 0 12px 40px -18px rgba(139,92,246,.9);
-  }
-  .kbd{
-    position:absolute;right:14px;top:50%;transform:translateY(-50%);
-    font-family:ui-monospace,monospace;font-size:11px;color:#7c7c99;
-    border:1px solid var(--line);background:rgba(255,255,255,.05);
-    padding:4px 8px;border-radius:7px;pointer-events:none;
-  }
-
-  /* ---------------- Chips ---------------- */
-  .chips{
-    position:sticky;top:0;z-index:20;
-    display:flex;gap:9px;flex-wrap:wrap;justify-content:center;
-    padding:18px 0 16px;margin:26px 0 6px;
-    background:linear-gradient(180deg,rgba(7,7,12,.97) 0%,rgba(7,7,12,.82) 62%,rgba(7,7,12,0) 100%);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  }
-  .chip{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:8px 15px;border-radius:999px;
-    border:1px solid var(--line);background:rgba(255,255,255,.04);
-    color:var(--mut);font-size:13px;font-weight:600;font-family:inherit;
-    cursor:pointer;transition:.18s;text-decoration:none;
-  }
-  .chip:hover{color:#fff;border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.09);transform:translateY(-1px)}
-  .chip .dot{
-    width:8px;height:8px;border-radius:50%;background:var(--c);
-    box-shadow:0 0 10px var(--c);
-  }
-  .chip .n{
-    font-size:11px;opacity:.55;font-variant-numeric:tabular-nums;
-    background:rgba(255,255,255,.07);padding:1px 6px;border-radius:99px;
-  }
-
-  /* ---------------- Sections ---------------- */
-  .section{margin-top:42px;scroll-margin-top:96px}
-  .section[hidden]{display:none}
-  .sec-head{display:flex;align-items:center;gap:13px;margin-bottom:16px}
-  .sec-head .bar{
-    width:5px;height:24px;border-radius:5px;flex:none;
-    background:linear-gradient(180deg,var(--c),var(--c2));
-    box-shadow:0 0 16px -2px var(--c);
-  }
-  .sec-head h2{
-    margin:0;font-size:20px;font-weight:750;letter-spacing:-.022em;
-  }
-  .count{
-    font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;
-    padding:3px 10px;border-radius:999px;
-    background:rgba(255,255,255,.055);color:var(--mut);
-    border:1px solid var(--line);
-  }
-  .spacer{flex:1}
-  .openall{
-    display:inline-flex;align-items:center;gap:7px;
-    padding:7px 13px;border-radius:10px;font-family:inherit;
-    font-size:12.5px;font-weight:600;color:var(--mut);cursor:pointer;
-    border:1px solid var(--line);background:rgba(255,255,255,.03);
-    transition:.18s;
-  }
-  .openall:hover{
-    color:#fff;border-color:color-mix(in srgb,var(--c) 55%,transparent);
-    background:color-mix(in srgb,var(--c) 16%,transparent);
-  }
-
-  /* ---------------- Cards ---------------- */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:12px}
-  .card{
-    position:relative;display:flex;align-items:center;gap:12px;
-    padding:13px 14px;border-radius:16px;
-    background:linear-gradient(180deg,rgba(255,255,255,.048),rgba(255,255,255,.018));
-    border:1px solid var(--line);
-    transition:transform .18s ease,border-color .18s,box-shadow .18s,background .18s;
-    overflow:hidden;
-  }
-  .card[hidden]{display:none}
-  .card:hover{
-    transform:translateY(-3px);
-    border-color:color-mix(in srgb,var(--c) 50%,transparent);
-    background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
-    box-shadow:0 16px 38px -18px color-mix(in srgb,var(--c) 85%,transparent);
-  }
-  .card .hit{position:absolute;inset:0;z-index:1;border-radius:16px}
-  .card .hit:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-
-  .ico{
-    flex:none;width:38px;height:38px;border-radius:11px;
-    display:grid;place-items:center;
-    font-size:15px;font-weight:750;color:#fff;
-    background:linear-gradient(140deg,var(--c),var(--c2));
-    box-shadow:0 8px 20px -9px var(--c), inset 0 1px 0 rgba(255,255,255,.28);
-    letter-spacing:-.02em;
-  }
-  .meta{min-width:0;flex:1}
-  .name{
-    font-size:13.5px;font-weight:640;letter-spacing:-.01em;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .url{
-    margin-top:3px;font-size:11px;color:var(--mut);
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    direction:rtl;text-align:left;
-  }
-  .url span{unicode-bidi:plaintext}
-
-  .copy{
-    flex:none;position:relative;z-index:2;
-    width:32px;height:32px;border-radius:9px;
-    display:grid;place-items:center;cursor:pointer;
-    border:1px solid var(--line);background:rgba(255,255,255,.04);
-    color:var(--mut);opacity:0;transition:.18s;font-family:inherit;
-  }
-  .card:hover .copy,.copy:focus-visible{opacity:1}
-  .copy:hover{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)}
-  .copy.done{color:#34d399;border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.14);opacity:1}
-  @media (hover:none){.copy{opacity:1}}
-
-  /* ---------------- Empty state ---------------- */
-  .empty{
-    display:none;text-align:center;padding:70px 20px;color:var(--mut);
-  }
-  .empty.show{display:block}
-  .empty .big{font-size:40px;margin-bottom:12px;opacity:.5}
-  .empty h3{margin:0 0 8px;color:var(--txt);font-size:17px}
-  .empty p{margin:0;font-size:14px}
-
-  /* ---------------- Toast ---------------- */
-  .toast{
-    position:fixed;left:50%;bottom:30px;z-index:100;
-    transform:translate(-50%,26px);
-    display:flex;align-items:center;gap:10px;
-    padding:12px 20px;border-radius:14px;
-    background:rgba(20,20,32,.92);
-    border:1px solid rgba(255,255,255,.14);
-    box-shadow:0 22px 60px -18px rgba(0,0,0,.95);
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    font-size:13.5px;font-weight:550;color:#fff;
-    opacity:0;pointer-events:none;transition:.3s cubic-bezier(.2,1.2,.4,1);
-    max-width:min(92vw,560px);
-  }
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-  .toast .tick{color:#34d399;flex:none;display:grid;place-items:center}
-  .toast .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-  /* ---------------- Footer ---------------- */
-  footer{
-    margin-top:70px;padding-top:26px;
-    border-top:1px solid var(--line);
-    text-align:center;font-size:12.5px;color:#5f5f7a;line-height:1.8;
-  }
-  footer b{color:#8d8da8;font-weight:600}
-
-  @media (max-width:560px){
-    .hero{padding:54px 0 4px}
-    .grid{grid-template-columns:1fr}
-    .sec-head h2{font-size:17px}
-    .openall span{display:none}
-    .kbd{display:none}
-    .search input{padding-right:18px}
-  }
-</style>
+    .bg-grid-pattern {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    }
+    html:not(.dark) .bg-grid-pattern {
+      background-image: 
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 bg-slate-50 text-slate-900 dark:bg-[#07090f] dark:text-slate-100 transition-colors duration-300 overflow-x-hidden">
 
-<div class="aurora"><i></i><i></i><i></i><i></i></div>
-<div class="grid-overlay"></div>
+  <!-- Ambient Aurora & Grid Background -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern"></div>
+    <div class="absolute -top-32 left-1/4 w-[34rem] h-[34rem] rounded-full bg-indigo-500/15 dark:bg-indigo-600/20 blur-[120px] animate-float-slow"></div>
+    <div class="absolute top-1/3 -right-24 w-[30rem] h-[30rem] rounded-full bg-violet-500/15 dark:bg-violet-600/15 blur-[120px] animate-float-slower"></div>
+    <div class="absolute -bottom-32 left-1/3 w-[28rem] h-[28rem] rounded-full bg-cyan-500/10 dark:bg-sky-500/15 blur-[110px] animate-float-slow"></div>
+  </div>
 
-<div class="wrap">
+  <!-- Top Navigation / Header Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-white/80 dark:bg-[#07090f]/80 border-b border-slate-200/80 dark:border-white/[0.07] transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-4">
+      <!-- Brand Identity -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 p-[1px] shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+          <div class="w-full h-full rounded-[11px] bg-white dark:bg-[#0c101d] flex items-center justify-center">
+            <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold tracking-tight text-base sm:text-lg text-slate-900 dark:text-white leading-none">
+            Greyson's Websites
+          </span>
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1 hidden sm:inline">
+            Curated Astra Directory
+          </span>
+        </div>
+      </a>
 
-  <header class="hero">
-    <div class="logo">G</div>
-    <h1>Greyson's Proxy Stuff</h1>
-    <p class="sub">Every link, categorized and ready. <b id="statTotal">0</b> working endpoints across <b id="statCats">0</b> collections — search, copy, or open in a new tab.</p>
+      <!-- Sticky Header Live Search Bar (Desktop & Tablet) -->
+      <div class="hidden md:flex flex-1 max-w-md mx-2">
+        <div class="relative w-full group">
+          <div class="relative flex items-center bg-slate-100/85 dark:bg-white/[0.04] focus-within:bg-white dark:focus-within:bg-[#0e121e] border border-slate-200/80 dark:border-white/[0.08] focus-within:border-indigo-500/50 rounded-xl px-3.5 py-2 transition-all">
+            <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0 mr-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="headerSearchInput"
+              type="text"
+              placeholder="Search Astra links or domains..."
+              autocomplete="off"
+              class="w-full bg-transparent text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none"
+            />
+            <button
+              id="headerClearSearchBtn"
+              type="button"
+              aria-label="Clear search"
+              class="hidden p-1 mr-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-white/10 transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            <kbd class="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-400 dark:text-slate-500 bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.08] rounded-md shrink-0">
+              /
+            </kbd>
+          </div>
+        </div>
+      </div>
 
-    <div class="search">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-      <input id="q" type="text" placeholder="Search links, domains, categories…" autocomplete="off" spellcheck="false" />
-      <span class="kbd">/</span>
+      <!-- Right Controls: Read-Only Badge & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- Read-only Status Pill -->
+        <div class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-slate-100/90 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.08]" title="Curated read-only directory">
+          <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span class="hidden sm:inline">Read-Only</span>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/[0.08] transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <nav class="chips" id="chips"></nav>
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-24">
+    
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-10 animate-fade-in-up">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20 mb-5">
+        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+        Curated Astra Collection
+      </div>
+      
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+        Greyson's <span class="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">Websites</span>
+      </h1>
+      
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
+        Official read-only directory for the <strong class="font-semibold text-slate-800 dark:text-slate-200">Astra</strong> category. Filter by domain or title, copy URLs with one click, or launch directly in a new tab.
+      </p>
+    </section>
 
-  <main id="app"></main>
-
-  <div class="empty" id="empty">
-    <div class="big">🔍</div>
-    <h3>No matches found</h3>
-    <p>Try a different domain, keyword, or category name.</p>
-  </div>
-
-  <footer>
-    <b>Greyson's Proxy Stuff</b> — hand-sorted link hub<br>
-    Nothing is hosted here. All links point to third-party endpoints.
-  </footer>
-</div>
-
-<div class="toast" id="toast">
-  <span class="tick">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-  </span>
-  <span class="tt" id="toastText">Copied</span>
-</div>
-
-<script>
-/* =====================================================================
-   DATA
-   ===================================================================== */
-const DATA = [
-  {
-    id: 'xylora', name: 'Xylora', c: '#8b5cf6', c2: '#6366f1',
-    links: [
-      'xylora.abcya24.xyz/',
-      'education.languageandthought.com/',
-      'xylorr.b-cdn.net/',
-      'xycts.b-cdn.net/',
-      'xylo.b-cdn.net/',
-      'pank.b-cdn.net/'
-    ]
-  },
-  {
-    id: 'nyx', name: 'NYX', c: '#22d3ee', c2: '#3b82f6',
-    links: [
-      'Lausd.is.ready.luchonet.ar',
-      'LosAngeles.rezn.ru',
-      'Nyxlearning.rezn.ru',
-      'Nyxedu.jcoenen.com',
-      'NYXEDU.luchonet.ar',
-      'cedarbrook-learnspot-9.s3.us-east-2.amazonaws.com/index.html',
-      'ironwood-classwork-3.s3.us-east-2.amazonaws.com/index.html',
-      'bluehaven-studyhub-6.s3.us-east-2.amazonaws.com/index.html',
-      'goldfield-homework-12.s3.us-east-2.amazonaws.com/index.html',
-      'silvergate-classzone-5.s3.us-east-2.amazonaws.com/index.html',
-      'copperhill-learndesk-8.s3.us-east-2.amazonaws.com/index.html',
-      'ashvale-studycorner-2.s3.us-east-2.amazonaws.com/index.html',
-      'birchgrove-classwork-7.s3.us-east-2.amazonaws.com/index.html',
-      'Nyxeducation.zanottofamilywines.com',
-      'Nyxlearning.zanottofamilywines.com',
-      'd2i9nhcra9mtxp.cloudfront.net/',
-      'afterschoolYS.rezn.ru',
-      'Nyxisgood.luchonet.ar',
-      'Samistheop.luchonet.ar'
-    ]
-  },
-  {
-    id: 'dodgeub', name: 'Dodgeub', c: '#f59e0b', c2: '#f97316',
-    links: [
-      'Bull33.mobilecoverage.com.au',
-      'dogeuib.languageandthought.com/',
-      'doge.abcya24.xyz/',
-      'Bull33slinks.zanottofamilywines.com',
-      'Bullsub.zanottofamilywines.com',
-      'jcpxt.jcoenen.com/',
-      'huvp.jcoenen.com/',
-      'blks.b-cdn.net/',
-      'xvt.jcoenen.com/',
-      'icy.jcoenen.com/',
-      'sci.jcoenen.com/'
-    ]
-  },
-  {
-    id: 'astra', name: 'Astra', c: '#ec4899', c2: '#a855f7',
-    links: [
-      'assar.languageandthought.com/',
-      'astra.abcya24.xyz/',
-      'bull33sub.jcoenen.com',
-      'hotdogisnice.jcoenen.com',
-      'subtome.jcoenen.com',
-      'Bull33stash.jcoenen.com',
-      'ineedajob.jcoenen.com',
-      'sylmarmarchingband.jcoenen.com',
-      'last-ee.b-cdn.net/',
-      'mascargo.b-cdn.net/'
-    ]
-  },
-  {
-    id: 'petezah', name: 'Petezah', c: '#10b981', c2: '#14b8a6',
-    links: [
-      'qvhjl.1stdatalink.com/',
-      'math.photo.drama.slowbarcelona.es/',
-      'mzzo.1stdatalink.com/',
-      'easy-dep.cfd/',
-      'eccdn.cyou/',
-      'emangl.cfd/',
-      'enteri.sbs/',
-      'finasterid.cfd/',
-      'finasterid.sbs/',
-      'fluoxetine.cfd/',
-      'foodshopindo.sbs/',
-      'fulcrumtheatreinc.com/'
-    ]
-  }
-];
-
-/* =====================================================================
-   HELPERS
-   ===================================================================== */
-const $  = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-const COPY_ICON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
-
-function parseLink(raw) {
-  const full = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
-  let host = raw.replace(/^https?:\/\//i, '').split('/')[0];
-  let path = '';
-  try {
-    const u = new URL(full);
-    host = u.hostname;
-    path = (u.pathname === '/' ? '' : u.pathname) + u.search;
-  } catch (_) {}
-
-  let name = host;
-  if (host.includes('.s3.')) name = host.split('.s3.')[0];
-  name = name.replace(/^www\./i, '');
-
-  const letter = (name.match(/[a-z0-9]/i) || ['#'])[0].toUpperCase();
-  const shown  = (host + path).replace(/^www\./i, '');
-
-  return { full, host, path, name, letter, shown };
-}
-
-/* =====================================================================
-   RENDER
-   ===================================================================== */
-const chipsEl = $('#chips');
-const appEl   = $('#app');
-let   totalLinks = 0;
-
-DATA.forEach(cat => {
-  /* ---- chip ---- */
-  const chip = document.createElement('a');
-  chip.className = 'chip';
-  chip.href = '#' + cat.id;
-  chip.style.setProperty('--c', cat.c);
-  chip.innerHTML = `<span class="dot"></span>${cat.name}<span class="n">${cat.links.length}</span>`;
-  chip.addEventListener('click', e => {
-    e.preventDefault();
-    document.getElementById(cat.id).scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  chipsEl.appendChild(chip);
-
-  /* ---- section ---- */
-  const sec = document.createElement('section');
-  sec.className = 'section';
-  sec.id = cat.id;
-  sec.style.setProperty('--c', cat.c);
-  sec.style.setProperty('--c2', cat.c2);
-
-  const cards = cat.links.map(raw => {
-    const l = parseLink(raw);
-    totalLinks++;
-    const searchKey = (l.name + ' ' + l.host + ' ' + l.path + ' ' + cat.name).toLowerCase();
-    return `
-      <div class="card" data-s="${searchKey}">
-        <a class="hit" href="${l.full}" target="_blank" rel="noopener noreferrer" aria-label="Open ${l.name}"></a>
-        <div class="ico">${l.letter}</div>
-        <div class="meta">
-          <div class="name" title="${l.name}">${l.name}</div>
-          <div class="url"><span>${l.shown}</span></div>
+    <!-- Mobile Search Bar (shown on < md screens where header search is hidden) -->
+    <section class="md:hidden max-w-xl mx-auto mb-8">
+      <div class="relative group">
+        <div class="relative flex items-center bg-white/90 dark:bg-[#0e121e]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.1] rounded-2xl shadow-lg shadow-slate-900/[0.03] dark:shadow-black/40 px-4 py-3">
+          <svg class="w-5 h-5 text-slate-400 dark:text-slate-500 shrink-0 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="mobileSearchInput"
+            type="text"
+            placeholder="Search Astra links or domains..."
+            autocomplete="off"
+            class="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none"
+          />
+          <button
+            id="mobileClearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
-        <button class="copy" data-url="${l.full}" title="Copy link" aria-label="Copy ${l.name}">${COPY_ICON}</button>
-      </div>`;
-  }).join('');
+      </div>
+    </section>
 
-  sec.innerHTML = `
-    <div class="sec-head">
-      <span class="bar"></span>
-      <h2>${cat.name}</h2>
-      <span class="count" data-total="${cat.links.length}">${cat.links.length}</span>
-      <span class="spacer"></span>
-      <button class="openall" data-cat="${cat.id}">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
-        <span>Open all</span>
+    <!-- Directory Container -->
+    <div id="directoryContainer" class="space-y-12">
+      <!-- Astra Section & Bento Cards rendered here -->
+    </div>
+      
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+        Greyson's <span class="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">Websites</span>
+      </h1>
+      
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
+        A curated hub of essential web resources, portals, and tools. Browse verified destinations, copy URLs in one click, or launch directly.
+      </p>
+    </section>
+
+    <!-- Search & Category Filter Controls -->
+    <section class="max-w-3xl mx-auto mb-12 space-y-4">
+      <!-- Search Input Bar -->
+      <div class="relative group">
+        <div class="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-indigo-500/30 via-violet-500/30 to-cyan-500/30 opacity-0 group-focus-within:opacity-100 blur transition duration-300"></div>
+        <div class="relative flex items-center bg-white/90 dark:bg-[#0e121e]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.1] rounded-2xl shadow-lg shadow-slate-900/[0.03] dark:shadow-black/40 px-4 py-3 sm:py-3.5">
+          <svg class="w-5 h-5 text-slate-400 dark:text-slate-500 shrink-0 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search Astra links by name, description, or URL..."
+            autocomplete="off"
+            class="w-full bg-transparent text-sm sm:text-base text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden p-1.5 mr-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          <kbd class="hidden sm:inline-flex items-center gap-1 px-2 py-1 text-[11px] font-mono font-medium text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.08] rounded-lg shrink-0">
+            /
+          </kbd>
+        </div>
+      </div>
+
+      <!-- Category Pill Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div id="categoryPills" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter by category">
+          <!-- Pills populated dynamically via JS -->
+        </div>
+        <div class="text-xs font-medium text-slate-500 dark:text-slate-400">
+          Showing <span id="visibleCount" class="font-semibold text-slate-800 dark:text-slate-200">0</span> resources
+        </div>
+      </div>
+    </section>
+
+    <!-- Directory Container -->
+    <div id="directoryContainer" class="space-y-12">
+      <!-- Category Sections & Bento Cards rendered here -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-white/60 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.07] backdrop-blur-md max-w-xl mx-auto">
+      <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-1">No matching links found</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+        Try adjusting your search query or clearing the filter to see all curated links.
+      </p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-all"
+      >
+        Reset Search
       </button>
     </div>
-    <div class="grid">${cards}</div>`;
 
-  appEl.appendChild(sec);
-});
+  </main>
 
-$('#statTotal').textContent = totalLinks;
-$('#statCats').textContent  = DATA.length;
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-white/[0.06] py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>&copy; <span id="currentYear"></span> <strong class="font-semibold text-slate-700 dark:text-slate-300">Greyson's Websites</strong>. All rights reserved.</p>
+      <p class="flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        Curated &amp; Locked Directory &bull; Press <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-white/[0.06] font-mono text-[10px]">/</kbd> to search
+      </p>
+    </div>
+  </footer>
 
-/* =====================================================================
-   COPY
-   ===================================================================== */
-const toastEl = $('#toast'), toastText = $('#toastText');
-let toastTimer;
+  <!-- Toast Notification Container -->
+  <div
+    id="toastContainer"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"
+  ></div>
 
-function toast(msg) {
-  toastText.textContent = msg;
-  toastEl.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1900);
-}
+  <script>
+    /**
+     * Strictly Immutable Directory Dataset
+     * Frozen via Object.freeze so links & categories cannot be mutated at runtime.
+     */
+    const DIRECTORY_DATA = Object.freeze([
+      Object.freeze({
+        id: 'astra',
+        name: 'Astra',
+        badge: 'Locked & Read-Only',
+        description: 'Official curated links under the Astra category.',
+        links: Object.freeze([
+          Object.freeze({
+            id: 'astra-1',
+            title: 'Bull · Adrian Hofer',
+            url: 'https://bull.adrian-hofer.at',
+            displayUrl: 'bull.adrian-hofer.at',
+            tag: '.at Node',
+            accent: 'from-indigo-500 to-violet-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`
+          }),
+          Object.freeze({
+            id: 'astra-2',
+            title: 'Romanian Bull · Clinica Kinisis',
+            url: 'https://romanian-bull.clinicakinisis.ro',
+            displayUrl: 'romanian-bull.clinicakinisis.ro',
+            tag: '.ro Node',
+            accent: 'from-violet-500 to-fuchsia-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`
+          }),
+          Object.freeze({
+            id: 'astra-3',
+            title: 'IDK-W · DP Denton',
+            url: 'https://idk-w.dpdenton.com',
+            displayUrl: 'idk-w.dpdenton.com',
+            tag: '.com Node',
+            accent: 'from-sky-500 to-indigo-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>`
+          }),
+          Object.freeze({
+            id: 'astra-4',
+            title: 'Bull · MyAPL',
+            url: 'https://bull.myapl.org',
+            displayUrl: 'bull.myapl.org',
+            tag: '.org Node',
+            accent: 'from-cyan-500 to-teal-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`
+          }),
+          Object.freeze({
+            id: 'astra-5',
+            title: 'Darkness · Personenlexikon',
+            url: 'https://darkness.personenlexikon.com',
+            displayUrl: 'darkness.personenlexikon.com',
+            tag: '.com Node',
+            accent: 'from-purple-500 to-indigo-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
+          }),
+          Object.freeze({
+            id: 'astra-6',
+            title: 'District · SLUSD Edu',
+            url: 'https://district.slusdedu.org/',
+            displayUrl: 'district.slusdedu.org/',
+            tag: '.org Node',
+            accent: 'from-emerald-500 to-cyan-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`
+          })
+        ])
+      })
+    ]);
 
-function copyText(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    return navigator.clipboard.writeText(text);
-  }
-  return new Promise((res, rej) => {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy') ? res() : rej(); }
-    catch (e) { rej(e); }
-    finally { ta.remove(); }
-  });
-}
+    // Application View State (read-only filtering/theme only)
+    let searchQuery = '';
 
-appEl.addEventListener('click', e => {
-  const btn = e.target.closest('.copy');
-  if (btn) {
-    e.preventDefault();
-    e.stopPropagation();
-    const url = btn.dataset.url;
-    copyText(url).then(() => {
-      btn.classList.add('done');
-      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
-      toast('Copied · ' + url.replace(/^https?:\/\//, ''));
-      setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = COPY_ICON; }, 1400);
-    }).catch(() => toast('Copy failed — select the link manually'));
-    return;
-  }
+    // DOM Elements
+    const headerSearchInput = document.getElementById('headerSearchInput');
+    const headerClearSearchBtn = document.getElementById('headerClearSearchBtn');
+    const mobileSearchInput = document.getElementById('mobileSearchInput');
+    const mobileClearSearchBtn = document.getElementById('mobileClearSearchBtn');
+    const directoryContainer = document.getElementById('directoryContainer');
+    const emptyState = document.getElementById('emptyState');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const themeToggle = document.getElementById('themeToggle');
+    const toastContainer = document.getElementById('toastContainer');
 
-  const openAll = e.target.closest('.openall');
-  if (openAll) {
-    const sec = document.getElementById(openAll.dataset.cat);
-    const urls = $$('.card:not([hidden]) .hit', sec).map(a => a.href);
-    urls.forEach((u, i) => setTimeout(() => window.open(u, '_blank', 'noopener'), i * 120));
-    toast(`Opening ${urls.length} link${urls.length === 1 ? '' : 's'}…`);
-  }
-});
+    // Initialize footer year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-/* =====================================================================
-   SEARCH / FILTER
-   ===================================================================== */
-const qEl = $('#q');
-const emptyEl = $('#empty');
+    // Theme Handling
+    function initTheme() {
+      const savedTheme = localStorage.getItem('greyson-theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
 
-function filter() {
-  const q = qEl.value.trim().toLowerCase();
-  let any = false;
-
-  $$('.section').forEach(sec => {
-    let visible = 0;
-    $$('.card', sec).forEach(card => {
-      const match = !q || card.dataset.s.includes(q);
-      card.hidden = !match;
-      if (match) visible++;
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('greyson-theme', isDark ? 'dark' : 'light');
     });
-    sec.hidden = visible === 0;
-    const countEl = $('.count', sec);
-    countEl.textContent = q ? `${visible}/${countEl.dataset.total}` : countEl.dataset.total;
-    if (visible) any = true;
-  });
 
-  emptyEl.classList.toggle('show', !any);
-}
+    // Toast Notification Helper
+    function showToast(title, subtitle) {
+      const toast = document.createElement('div');
+      toast.className =
+        'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900/95 dark:bg-[#121726]/95 text-white border border-white/10 shadow-2xl backdrop-blur-xl transform translate-y-3 opacity-0 transition-all duration-300 max-w-xs sm:max-w-sm';
+      toast.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-white truncate">${escapeHtml(title)}</p>
+          <p class="text-[11px] font-mono text-slate-300 truncate">${escapeHtml(subtitle)}</p>
+        </div>
+      `;
+      toastContainer.appendChild(toast);
 
-qEl.addEventListener('input', filter);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-3', 'opacity-0');
+      });
 
-/* Keyboard shortcuts */
-document.addEventListener('keydown', e => {
-  const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
-  if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
-    e.preventDefault();
-    qEl.focus();
-    qEl.select();
-  }
-  if (e.key === 'Escape' && document.activeElement === qEl) {
-    qEl.value = '';
-    filter();
-    qEl.blur();
-  }
-});
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
 
-/* Subtle parallax on the aurora */
-let raf = null;
-window.addEventListener('pointermove', e => {
-  if (raf) return;
-  raf = requestAnimationFrame(() => {
-    const x = (e.clientX / window.innerWidth  - .5) * 26;
-    const y = (e.clientY / window.innerHeight - .5) * 26;
-    $$('.aurora i').forEach((el, i) => {
-      const f = (i + 1) * 0.55;
-      el.style.translate = `${x * f}px ${y * f}px`;
+    // Clipboard Copy Helper (with iframe-safe fallback)
+    function copyLinkToClipboard(url, title) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = url;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`Copied ${title}`, url);
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            showToast(`Copied ${title}`, url);
+          });
+        }
+      }
+    }
+
+    // HTML Escape Helper
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Sync Search Inputs
+    function syncSearchInputs(value) {
+      searchQuery = value;
+      if (headerSearchInput.value !== value) headerSearchInput.value = value;
+      if (mobileSearchInput.value !== value) mobileSearchInput.value = value;
+      headerClearSearchBtn.classList.toggle('hidden', value.length === 0);
+      mobileClearSearchBtn.classList.toggle('hidden', value.length === 0);
+      renderDirectory();
+    }
+
+    // Render Directory Categories & Cards
+    function renderDirectory() {
+      const query = searchQuery.trim().toLowerCase();
+      let totalVisible = 0;
+
+      const filteredCategories = DIRECTORY_DATA.map((cat) => {
+        const matchingLinks = cat.links.filter((link) => {
+          if (!query) return true;
+          return (
+            link.title.toLowerCase().includes(query) ||
+            link.url.toLowerCase().includes(query) ||
+            link.displayUrl.toLowerCase().includes(query) ||
+            link.tag.toLowerCase().includes(query)
+          );
+        });
+        totalVisible += matchingLinks.length;
+        return { ...cat, matchingLinks };
+      }).filter((cat) => cat.matchingLinks.length > 0);
+
+      if (filteredCategories.length === 0) {
+        directoryContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      directoryContainer.innerHTML = filteredCategories
+        .map((cat) => {
+          const badgeLabel = query
+            ? `${cat.matchingLinks.length} of ${cat.links.length} Verified Links`
+            : `${cat.links.length} Verified Links`;
+
+          const cardsHtml = cat.matchingLinks
+            .map(
+              (link, idx) => `
+              <article
+                style="animation-delay: ${idx * 45}ms"
+                class="card-glow animate-fade-in-up group flex flex-col justify-between rounded-3xl p-5 sm:p-6 bg-white/85 dark:bg-[#0d111d]/85 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.08]"
+              >
+                <div>
+                  <!-- Card Top Row: Icon & Node Tag -->
+                  <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${link.accent} text-white flex items-center justify-center shadow-lg shadow-indigo-500/15 group-hover:scale-105 transition-transform duration-300">
+                      ${link.icon}
+                    </div>
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-white/[0.07]">
+                      ${escapeHtml(link.tag)}
+                    </span>
+                  </div>
+
+                  <!-- Title & Full URL Preview -->
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                    ${escapeHtml(link.title)}
+                  </h3>
+                  <div class="mt-2 mb-6 px-3 py-2 rounded-xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06]">
+                    <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 truncate" title="${escapeHtml(link.url)}">
+                      ${escapeHtml(link.url)}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card Footer Actions (Strictly Read-Only: Copy & Open) -->
+                <div class="pt-4 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center gap-2.5">
+                  <a
+                    href="${escapeHtml(link.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-indigo-600 dark:bg-white/[0.08] dark:hover:bg-indigo-600 text-white transition-all duration-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                  >
+                    <span>Open Site</span>
+                    <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </a>
+
+                  <button
+                    type="button"
+                    data-copy-url="${escapeHtml(link.url)}"
+                    data-copy-title="${escapeHtml(link.title)}"
+                    aria-label="Copy URL for ${escapeHtml(link.title)}"
+                    title="Copy URL"
+                    class="copy-btn inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200/80 dark:bg-white/[0.05] dark:hover:bg-white/[0.12] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/[0.08] transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                  >
+                    <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span class="hidden sm:inline pointer-events-none">Copy</span>
+                  </button>
+                </div>
+              </article>
+            `
+            )
+            .join('');
+
+          return `
+            <section aria-labelledby="cat-heading-${escapeHtml(cat.id)}" class="space-y-6">
+              <!-- Category Header -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-white/[0.08]">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-2xl bg-indigo-500/15 dark:bg-indigo-500/20 border border-indigo-500/25 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <h2 id="cat-heading-${escapeHtml(cat.id)}" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        ${escapeHtml(cat.name)}
+                      </h2>
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
+                        ${escapeHtml(badgeLabel)}
+                      </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                      ${escapeHtml(cat.description)}
+                    </p>
+                  </div>
+                </div>
+
+                <span class="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-white/[0.07]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  ${escapeHtml(cat.badge)}
+                </span>
+              </div>
+
+              <!-- Bento Link Cards Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${cardsHtml}
+              </div>
+            </section>
+          `;
+        })
+        .join('');
+
+      // Bind Copy Buttons
+      directoryContainer.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.getAttribute('data-copy-url');
+          const title = btn.getAttribute('data-copy-title');
+          copyLinkToClipboard(url, title);
+        });
+      });
+    }
+
+    // Search Input Listeners
+    headerSearchInput.addEventListener('input', (e) => syncSearchInputs(e.target.value));
+    mobileSearchInput.addEventListener('input', (e) => syncSearchInputs(e.target.value));
+
+    headerClearSearchBtn.addEventListener('click', () => {
+      syncSearchInputs('');
+      headerSearchInput.focus();
     });
-    raf = null;
-  });
-}, { passive: true });
-</script>
+
+    mobileClearSearchBtn.addEventListener('click', () => {
+      syncSearchInputs('');
+      mobileSearchInput.focus();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      syncSearchInputs('');
+    });
+
+    // Keyboard Shortcuts ('/' or 'Cmd/Ctrl + K' to focus search, 'Escape' to clear)
+    document.addEventListener('keydown', (e) => {
+      const isInputFocused = document.activeElement === headerSearchInput || document.activeElement === mobileSearchInput;
+      if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) && !isInputFocused) {
+        e.preventDefault();
+        if (window.innerWidth >= 768) {
+          headerSearchInput.focus();
+        } else {
+          mobileSearchInput.focus();
+        }
+      } else if (e.key === 'Escape' && isInputFocused) {
+        if (searchQuery) {
+          syncSearchInputs('');
+        } else {
+          document.activeElement.blur();
+        }
+      }
+    });
+
+    // Initial Render
+    initTheme();
+    renderDirectory();
+  </script>
 </body>
 </html>
