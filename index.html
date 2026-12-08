@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -112,7 +113,7 @@
             Greyson's Websites
           </span>
           <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1 hidden sm:inline">
-            Curated Astra Directory
+            Curated Astra &amp; Galaxy Directory
           </span>
         </div>
       </a>
@@ -128,7 +129,7 @@
             <input
               id="headerSearchInput"
               type="text"
-              placeholder="Search Astra links or domains..."
+              placeholder="Search Astra or Galaxy links..."
               autocomplete="off"
               class="w-full bg-transparent text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none"
             />
@@ -196,7 +197,7 @@
     <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-10 animate-fade-in-up">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20 mb-5">
         <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
-        Curated Astra Collection
+        Curated Astra &amp; Galaxy Collection
       </div>
       
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
@@ -204,13 +205,14 @@
       </h1>
       
       <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
-        Official read-only directory for the <strong class="font-semibold text-slate-800 dark:text-slate-200">Astra</strong> category. Filter by domain or title, copy URLs with one click, or launch directly in a new tab.
+        Official read-only directory featuring the <strong class="font-semibold text-slate-800 dark:text-slate-200">Astra</strong> and <strong class="font-semibold text-slate-800 dark:text-slate-200">Galaxy</strong> collections. Filter by category, search domains or paths, copy URLs in one click, or launch directly.
       </p>
     </section>
 
-    <!-- Mobile Search Bar (shown on < md screens where header search is hidden) -->
-    <section class="md:hidden max-w-xl mx-auto mb-8">
-      <div class="relative group">
+    <!-- Search & Category Filter Controls -->
+    <section class="max-w-3xl mx-auto mb-10 space-y-4">
+      <!-- Mobile Search Bar (shown on < md screens where header search is hidden) -->
+      <div class="md:hidden relative group">
         <div class="relative flex items-center bg-white/90 dark:bg-[#0e121e]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.1] rounded-2xl shadow-lg shadow-slate-900/[0.03] dark:shadow-black/40 px-4 py-3">
           <svg class="w-5 h-5 text-slate-400 dark:text-slate-500 shrink-0 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
@@ -219,7 +221,7 @@
           <input
             id="mobileSearchInput"
             type="text"
-            placeholder="Search Astra links or domains..."
+            placeholder="Search Astra or Galaxy links..."
             autocomplete="off"
             class="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none"
           />
@@ -236,55 +238,6 @@
           </button>
         </div>
       </div>
-    </section>
-
-    <!-- Directory Container -->
-    <div id="directoryContainer" class="space-y-12">
-      <!-- Astra Section & Bento Cards rendered here -->
-    </div>
-      
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
-        Greyson's <span class="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">Websites</span>
-      </h1>
-      
-      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
-        A curated hub of essential web resources, portals, and tools. Browse verified destinations, copy URLs in one click, or launch directly.
-      </p>
-    </section>
-
-    <!-- Search & Category Filter Controls -->
-    <section class="max-w-3xl mx-auto mb-12 space-y-4">
-      <!-- Search Input Bar -->
-      <div class="relative group">
-        <div class="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-indigo-500/30 via-violet-500/30 to-cyan-500/30 opacity-0 group-focus-within:opacity-100 blur transition duration-300"></div>
-        <div class="relative flex items-center bg-white/90 dark:bg-[#0e121e]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.1] rounded-2xl shadow-lg shadow-slate-900/[0.03] dark:shadow-black/40 px-4 py-3 sm:py-3.5">
-          <svg class="w-5 h-5 text-slate-400 dark:text-slate-500 shrink-0 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Search Astra links by name, description, or URL..."
-            autocomplete="off"
-            class="w-full bg-transparent text-sm sm:text-base text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none"
-          />
-          <button
-            id="clearSearchBtn"
-            type="button"
-            aria-label="Clear search"
-            class="hidden p-1.5 mr-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-          <kbd class="hidden sm:inline-flex items-center gap-1 px-2 py-1 text-[11px] font-mono font-medium text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.08] rounded-lg shrink-0">
-            /
-          </kbd>
-        </div>
-      </div>
 
       <!-- Category Pill Filter Bar -->
       <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -292,13 +245,13 @@
           <!-- Pills populated dynamically via JS -->
         </div>
         <div class="text-xs font-medium text-slate-500 dark:text-slate-400">
-          Showing <span id="visibleCount" class="font-semibold text-slate-800 dark:text-slate-200">0</span> resources
+          Showing <span id="visibleCount" class="font-semibold text-slate-800 dark:text-slate-200">0</span> verified links
         </div>
       </div>
     </section>
 
     <!-- Directory Container -->
-    <div id="directoryContainer" class="space-y-12">
+    <div id="directoryContainer" class="space-y-14">
       <!-- Category Sections & Bento Cards rendered here -->
     </div>
 
@@ -312,14 +265,14 @@
       </div>
       <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-1">No matching links found</h3>
       <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
-        Try adjusting your search query or clearing the filter to see all curated links.
+        Try adjusting your search query or resetting the category filter to view all curated links.
       </p>
       <button
         id="resetFiltersBtn"
         type="button"
         class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-all"
       >
-        Reset Search
+        Reset Filters
       </button>
     </div>
 
@@ -353,6 +306,8 @@
         id: 'astra',
         name: 'Astra',
         badge: 'Locked & Read-Only',
+        themeColor: 'indigo',
+        headerIcon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
         description: 'Official curated links under the Astra category.',
         links: Object.freeze([
           Object.freeze({
@@ -410,17 +365,102 @@
             icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`
           })
         ])
+      }),
+      Object.freeze({
+        id: 'galaxy',
+        name: 'Galaxy',
+        badge: 'Locked & Read-Only',
+        themeColor: 'cyan',
+        headerIcon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>`,
+        description: 'Official curated S3 endpoints and regional mirrors under the Galaxy category.',
+        links: Object.freeze([
+          Object.freeze({
+            id: 'galaxy-1',
+            title: 'Ribo Waks · S3 Bucket',
+            url: 'https://s3.amazonaws.com/ribo-waks/op.html',
+            displayUrl: 's3.amazonaws.com/ribo-waks/op.html',
+            tag: 'AWS S3',
+            accent: 'from-cyan-500 to-blue-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>`
+          }),
+          Object.freeze({
+            id: 'galaxy-2',
+            title: 'Orange Chromium · S3 Bucket',
+            url: 'https://s3.amazonaws.com/orange-chromium/op.html',
+            displayUrl: 's3.amazonaws.com/orange-chromium/op.html',
+            tag: 'AWS S3',
+            accent: 'from-orange-500 to-amber-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="21.17" y1="8" x2="12" y2="8"></line><line x1="3.95" y1="6.06" x2="8.54" y2="14"></line><line x1="10.88" y1="21.94" x2="15.46" y2="14"></line></svg>`
+          }),
+          Object.freeze({
+            id: 'galaxy-3',
+            title: 'Amber Haze · S3 Bucket',
+            url: 'https://s3.amazonaws.com/amber-haze/op.html',
+            displayUrl: 's3.amazonaws.com/amber-haze/op.html',
+            tag: 'AWS S3',
+            accent: 'from-amber-500 to-yellow-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`
+          }),
+          Object.freeze({
+            id: 'galaxy-4',
+            title: 'Terracotta Coffee · S3 Bucket',
+            url: 'https://s3.amazonaws.com/terracotta-coffee/op.html',
+            displayUrl: 's3.amazonaws.com/terracotta-coffee/op.html',
+            tag: 'AWS S3',
+            accent: 'from-rose-500 to-orange-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" y1="2" x2="6" y2="4"></line><line x1="10" y1="2" x2="10" y2="4"></line><line x1="14" y1="2" x2="14" y2="4"></line></svg>`
+          }),
+          Object.freeze({
+            id: 'galaxy-5',
+            title: 'Scarborough Gym Elites',
+            url: 'https://mcoobpkglp.scarboroughgymelites.ca/',
+            displayUrl: 'mcoobpkglp.scarboroughgymelites.ca/',
+            tag: '.ca Mirror',
+            accent: 'from-teal-500 to-emerald-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`
+          }),
+          Object.freeze({
+            id: 'galaxy-6',
+            title: 'Isolux Ltda',
+            url: 'https://dnrlsrugsh.isoluxltda.cl/',
+            displayUrl: 'dnrlsrugsh.isoluxltda.cl/',
+            tag: '.cl Mirror',
+            accent: 'from-blue-500 to-indigo-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>`
+          }),
+          Object.freeze({
+            id: 'galaxy-7',
+            title: 'NextComm Argentina',
+            url: 'https://oloqnbmbpm.nextcomm.com.ar/',
+            displayUrl: 'oloqnbmbpm.nextcomm.com.ar/',
+            tag: '.com.ar Mirror',
+            accent: 'from-sky-500 to-cyan-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>`
+          }),
+          Object.freeze({
+            id: 'galaxy-8',
+            title: 'Colloky Peru',
+            url: 'https://daubmvvknr.colloky.com.pe/',
+            displayUrl: 'daubmvvknr.colloky.com.pe/',
+            tag: '.com.pe Mirror',
+            accent: 'from-fuchsia-500 to-purple-600',
+            icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>`
+          })
+        ])
       })
     ]);
 
     // Application View State (read-only filtering/theme only)
     let searchQuery = '';
+    let activeCategory = 'all';
 
     // DOM Elements
     const headerSearchInput = document.getElementById('headerSearchInput');
     const headerClearSearchBtn = document.getElementById('headerClearSearchBtn');
     const mobileSearchInput = document.getElementById('mobileSearchInput');
     const mobileClearSearchBtn = document.getElementById('mobileClearSearchBtn');
+    const categoryPills = document.getElementById('categoryPills');
+    const visibleCountEl = document.getElementById('visibleCount');
     const directoryContainer = document.getElementById('directoryContainer');
     const emptyState = document.getElementById('emptyState');
     const resetFiltersBtn = document.getElementById('resetFiltersBtn');
@@ -512,16 +552,16 @@
       if (mobileSearchInput.value !== value) mobileSearchInput.value = value;
       headerClearSearchBtn.classList.toggle('hidden', value.length === 0);
       mobileClearSearchBtn.classList.toggle('hidden', value.length === 0);
+      renderCategoryPills();
       renderDirectory();
     }
 
-    // Render Directory Categories & Cards
-    function renderDirectory() {
+    // Render Category Filter Pills ("All", "Astra", "Galaxy") with live counts
+    function renderCategoryPills() {
       const query = searchQuery.trim().toLowerCase();
-      let totalVisible = 0;
 
-      const filteredCategories = DIRECTORY_DATA.map((cat) => {
-        const matchingLinks = cat.links.filter((link) => {
+      const getMatchCount = (links) =>
+        links.filter((link) => {
           if (!query) return true;
           return (
             link.title.toLowerCase().includes(query) ||
@@ -529,10 +569,81 @@
             link.displayUrl.toLowerCase().includes(query) ||
             link.tag.toLowerCase().includes(query)
           );
+        }).length;
+
+      const totalCount = DIRECTORY_DATA.reduce((sum, cat) => sum + getMatchCount(cat.links), 0);
+
+      const pills = [
+        { id: 'all', label: 'All', count: totalCount },
+        ...DIRECTORY_DATA.map((cat) => ({
+          id: cat.id,
+          label: cat.name,
+          count: getMatchCount(cat.links),
+        })),
+      ];
+
+      categoryPills.innerHTML = pills
+        .map((pill) => {
+          const isActive = activeCategory === pill.id;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-category-id="${escapeHtml(pill.id)}"
+              class="category-pill inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 ${
+                isActive
+                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 border border-indigo-500'
+                  : 'bg-white/80 hover:bg-white dark:bg-white/[0.04] dark:hover:bg-white/[0.09] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.08]'
+              }"
+            >
+              <span>${escapeHtml(pill.label)}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono ${
+                isActive
+                  ? 'bg-white/20 text-white'
+                  : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400'
+              }">
+                ${pill.count}
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+
+      categoryPills.querySelectorAll('.category-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-category-id');
+          renderCategoryPills();
+          renderDirectory();
         });
-        totalVisible += matchingLinks.length;
-        return { ...cat, matchingLinks };
-      }).filter((cat) => cat.matchingLinks.length > 0);
+      });
+    }
+
+    // Render Directory Categories & Cards
+    function renderDirectory() {
+      const query = searchQuery.trim().toLowerCase();
+      let totalVisible = 0;
+
+      const filteredCategories = DIRECTORY_DATA.filter(
+        (cat) => activeCategory === 'all' || cat.id === activeCategory
+      )
+        .map((cat) => {
+          const matchingLinks = cat.links.filter((link) => {
+            if (!query) return true;
+            return (
+              link.title.toLowerCase().includes(query) ||
+              link.url.toLowerCase().includes(query) ||
+              link.displayUrl.toLowerCase().includes(query) ||
+              link.tag.toLowerCase().includes(query) ||
+              cat.name.toLowerCase().includes(query)
+            );
+          });
+          totalVisible += matchingLinks.length;
+          return { ...cat, matchingLinks };
+        })
+        .filter((cat) => cat.matchingLinks.length > 0);
+
+      visibleCountEl.textContent = totalVisible;
 
       if (filteredCategories.length === 0) {
         directoryContainer.innerHTML = '';
@@ -548,31 +659,44 @@
             ? `${cat.matchingLinks.length} of ${cat.links.length} Verified Links`
             : `${cat.links.length} Verified Links`;
 
+          const isGalaxy = cat.themeColor === 'cyan';
+          const iconBoxClasses = isGalaxy
+            ? 'bg-cyan-500/15 dark:bg-cyan-500/20 border-cyan-500/25 text-cyan-600 dark:text-cyan-400'
+            : 'bg-indigo-500/15 dark:bg-indigo-500/20 border-indigo-500/25 text-indigo-600 dark:text-indigo-400';
+          const countPillClasses = isGalaxy
+            ? 'bg-cyan-500/10 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border-cyan-500/20'
+            : 'bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border-indigo-500/20';
+
           const cardsHtml = cat.matchingLinks
             .map(
               (link, idx) => `
               <article
-                style="animation-delay: ${idx * 45}ms"
+                style="animation-delay: ${idx * 40}ms"
                 class="card-glow animate-fade-in-up group flex flex-col justify-between rounded-3xl p-5 sm:p-6 bg-white/85 dark:bg-[#0d111d]/85 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.08]"
               >
                 <div>
-                  <!-- Card Top Row: Icon & Node Tag -->
-                  <div class="flex items-start justify-between gap-3 mb-4">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${link.accent} text-white flex items-center justify-center shadow-lg shadow-indigo-500/15 group-hover:scale-105 transition-transform duration-300">
+                  <!-- Card Top Row: Icon & Category/Node Badges -->
+                  <div class="flex items-start justify-between gap-2 mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${link.accent} text-white flex items-center justify-center shadow-lg shadow-indigo-500/15 group-hover:scale-105 transition-transform duration-300 shrink-0">
                       ${link.icon}
                     </div>
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-white/[0.07]">
-                      ${escapeHtml(link.tag)}
-                    </span>
+                    <div class="flex flex-wrap items-center justify-end gap-1.5">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${countPillClasses} border">
+                        ${escapeHtml(cat.name)}
+                      </span>
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-white/[0.07]">
+                        ${escapeHtml(link.tag)}
+                      </span>
+                    </div>
                   </div>
 
-                  <!-- Title & Full URL Preview -->
+                  <!-- Title & Clean Domain/Path Preview -->
                   <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                     ${escapeHtml(link.title)}
                   </h3>
                   <div class="mt-2 mb-6 px-3 py-2 rounded-xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06]">
                     <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 truncate" title="${escapeHtml(link.url)}">
-                      ${escapeHtml(link.url)}
+                      ${escapeHtml(link.displayUrl)}
                     </p>
                   </div>
                 </div>
@@ -617,17 +741,15 @@
               <!-- Category Header -->
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-white/[0.08]">
                 <div class="flex items-center gap-3.5">
-                  <div class="w-10 h-10 rounded-2xl bg-indigo-500/15 dark:bg-indigo-500/20 border border-indigo-500/25 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg>
+                  <div class="w-10 h-10 rounded-2xl ${iconBoxClasses} border flex items-center justify-center shrink-0">
+                    ${cat.headerIcon}
                   </div>
                   <div>
                     <div class="flex flex-wrap items-center gap-2.5">
                       <h2 id="cat-heading-${escapeHtml(cat.id)}" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                         ${escapeHtml(cat.name)}
                       </h2>
-                      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${countPillClasses} border">
                         ${escapeHtml(badgeLabel)}
                       </span>
                     </div>
@@ -677,6 +799,7 @@
     });
 
     resetFiltersBtn.addEventListener('click', () => {
+      activeCategory = 'all';
       syncSearchInputs('');
     });
 
@@ -701,6 +824,7 @@
 
     // Initial Render
     initTheme();
+    renderCategoryPills();
     renderDirectory();
   </script>
 </body>
